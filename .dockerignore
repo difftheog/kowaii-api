@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.work
+.local-r2
+backups
+examples/sample
+*.log
+tests
+docker/backup.sh

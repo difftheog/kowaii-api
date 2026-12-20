@@ -1,0 +1,147 @@
+// Kowaii video platform data model.
+// Run `npx prisma migrate deploy` against PostgreSQL before starting the API/worker.
+
+generator client {
+  provider      = "prisma-client-js"
+  // rhel-openssl-3.0.x is the Vercel (Amazon Linux 2023) runtime.
+  binaryTargets = ["native", "debian-openssl-3.0.x", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  // Pooled connection string used by the app (PgBouncer is fine on Vercel).
+  url       = env("DATABASE_URL")
+  // Direct (non-pooled) connection string used only by `prisma migrate`.
+  directUrl = env("DIRECT_URL")
+}
+
+enum ProcessingStatus {
+  DISCOVERED
+  QUEUED
+  DOWNLOADING
+  PROBING
+  TRANSCODING
+  UPLOADING
+  COMPLETED
+  FAILED
+  NEEDS_REVIEW
+}
+
+model Anime {
+  id        String   @id
+  title     String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  seasons  Season[]
+  episodes Episode[]
+
+  @@index([title])
+}
+
+model Season {
+  id        String   @id
+  animeId   String
+  number    Int
+  // External ids used by the embed URLs: /s-1/<anilistId>/<ep>/<sub|dub> and
+  // /s-2/<malId>/<ep>/<sub|dub>. One Kowaii season maps to one AniList/MAL entry.
+  anilistId Int?     @unique
+  malId     Int?     @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  anime    Anime     @relation(fields: [animeId], references: [id], onDelete: Cascade)
+  episodes Episode[]
+
+  @@unique([animeId, number])
+}
+
+model Episode {
+  id                   String           @id
+  animeId              String
+  seasonId             String
+  episodeNumber        Int
+  title                String?
+  status               ProcessingStatus @default(DISCOVERED)
+  sourceAssetId        String?          @unique
+  hlsMasterKey         String?
+  hlsPrefix            String?
+  durationSeconds      Float?
+  width                Int?
+  height               Int?
+  qualities            Json?
+  audioTracks          Json?
+  subtitleTracks       Json?
+  unsupportedSubtitles Json?
+  posterKey            String?
+  storyboardKey        String?
+  processingError      String?          @db.Text
+  reviewReason         String?          @db.Text
+  completedAt          DateTime?
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+
+  anime       Anime           @relation(fields: [animeId], references: [id], onDelete: Cascade)
+  season      Season          @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  sourceAsset SourceAsset?    @relation(fields: [sourceAssetId], references: [id], onDelete: SetNull)
+  jobs        ProcessingJob[]
+
+  @@unique([animeId, seasonId, episodeNumber])
+  @@index([status])
+  @@index([animeId, status])
+}
+
+// One row per original object discovered in R2. Ambiguous files stay here with
+// status NEEDS_REVIEW and have no Episode row.
+model SourceAsset {
+  id             String           @id
+  objectKey      String           @unique
+  etag           String
+  size           BigInt
+  lastModified   DateTime
+  extension      String
+  fingerprint    String
+  status         ProcessingStatus @default(DISCOVERED)
+  reviewReason   String?          @db.Text
+  parsed         Json?
+  lastSeenScanId String?
+  missingAt      DateTime?
+  firstSeenAt    DateTime         @default(now())
+  lastSeenAt     DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  episode Episode?
+  jobs    ProcessingJob[]
+
+  @@index([status])
+  @@index([lastSeenScanId])
+}
+
+model ProcessingJob {
+  id            String           @id
+  episodeId     String
+  sourceAssetId String?
+  status        ProcessingStatus @default(QUEUED)
+  attempt       Int              @default(0)
+  maxAttempts   Int              @default(3)
+  reason        String           @default("discovered")
+  error         String?          @db.Text
+  logs          Json?
+  queuedAt      DateTime         @default(now())
+  // DB-backed queue (QUEUE_DRIVER=db): a job is runnable once availableAt <= now.
+  availableAt   DateTime         @default(now())
+  runnerId      String?
+  heartbeatAt   DateTime?
+  startedAt     DateTime?
+  finishedAt    DateTime?
+  updatedAt     DateTime         @updatedAt
+
+  episode     Episode      @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  sourceAsset SourceAsset? @relation(fields: [sourceAssetId], references: [id], onDelete: SetNull)
+
+  @@index([episodeId, status])
+  @@index([status, queuedAt])
+  @@index([status, availableAt])
+  @@index([queuedAt])
+}

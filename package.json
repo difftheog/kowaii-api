@@ -1,0 +1,49 @@
+{
+  "name": "kowaii-video-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kowaii video hosting, R2 discovery, MKV-to-HLS transcoding and playback API",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "dev:worker": "tsx watch src/worker.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "worker": "node dist/worker.js",
+    "scan": "tsx scripts/scan-r2.ts",
+    "process": "tsx scripts/process-episode.ts",
+    "sample:video": "tsx scripts/make-sample-video.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:player": "tsx scripts/verify-player.ts",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:validate": "prisma validate",
+    "worker:once": "tsx src/worker-once.ts",
+    "postinstall": "prisma generate",
+    "vercel-build": "prisma generate && sh -c 'if [ \"$VERCEL_ENV\" = \"production\" ]; then prisma migrate deploy; else echo \"Skipping migrations outside production\"; fi'"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1000.0",
+    "@fastify/cors": "^11.1.0",
+    "@fastify/rate-limit": "^10.3.0",
+    "@prisma/client": "6.19.3",
+    "bullmq": "^5.66.0",
+    "dotenv": "^17.2.3",
+    "fastify": "^5.6.2",
+    "pino": "^10.1.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "playwright-core": "^1.66.1",
+    "prisma": "6.19.3",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.8"
+  }
+}

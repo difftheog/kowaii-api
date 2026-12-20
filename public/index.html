@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Embed anime episodes using AniList or MyAnimeList IDs. Public embed documentation, playback events, and a live player preview." />
+    <title>Kowaii — Embed generator</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script type="module" crossorigin src="/assets/landing.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill.js">
+    <link rel="modulepreload" crossorigin href="/assets/client.js">
+    <link rel="modulepreload" crossorigin href="/assets/embed-route.js">
+    <link rel="modulepreload" crossorigin href="/assets/hover-highlight.js">
+    <link rel="stylesheet" crossorigin href="/assets/landing.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#documentation">Skip to documentation</a>
+    <div class="workspace">
+      <aside class="studio-sidebar" aria-label="Navigation">
+        <a class="studio-brand" href="/" aria-label="Kowaii home"><img src="/favicon.png" width="30" height="30" alt=""/><span>Kowaii</span></a>
+        <nav class="studio-navigation" aria-label="Documentation and player"><span class="hover-highlight" data-hover-highlight aria-hidden="true"></span>
+
+          <a class="sidebar-link" href="#docs-endpoints" data-doc-tab="endpoints" data-section-link="docs-endpoints" aria-current="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg>Embed URLs</a>
+          <a class="sidebar-link" href="#docs-options" data-doc-tab="options" data-section-link="docs-options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="9" cy="18" r="2" fill="currentColor"/></svg>Options</a>
+          <a class="sidebar-link" href="#docs-events" data-doc-tab="events" data-section-link="docs-events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Events &amp; progress</a>
+
+          <p class="sidebar-label">Player</p>
+          <a class="sidebar-link" href="#generator" data-generator-link data-section-link="generator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 22h8M12 18v4m-2-14 5 3-5 3z"/></svg>Embed generator</a>
+        </nav>
+      </aside>
+      <main class="studio-main">
+      <section class="documentation" id="documentation" aria-labelledby="docs-title">
+        <div class="section-heading"><div><h1 id="docs-title">Documentation</h1><p>Embed an episode using an AniList or MyAnimeList ID.</p></div></div>
+        <section class="doc-section" id="docs-endpoints" aria-labelledby="docs-endpoints-heading">
+          <h2 class="doc-section-title" id="docs-endpoints-heading">Embed URLs</h2>
+          <div class="docs-panel">
+          <div class="docs-panel-heading"><div><p>Use an AniList ID or MyAnimeList ID with an episode number and language.</p></div><span class="method-badge">GET</span></div>
+          <div class="endpoint"><span class="provider-badge">AniList</span><code>/s-1/{anilistId}/{episode}/{sub|dub}</code></div><div class="endpoint"><span class="provider-badge">MyAnimeList</span><code>/s-2/{malId}/{episode}/{sub|dub}</code></div>
+          <p class="docs-help">Put the URL in an iframe. Use /s-1 for AniList IDs and /s-2 for MyAnimeList IDs. Episode numbers start at 1.</p>
+          <div class="code-heading"><span>HTML</span></div>
+          <figure class="code-block">
+  <figcaption class="code-block__header">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>iframe.html</span>
+    <button type="button" class="code-copy" data-copy-target="#docs-iframe" aria-label="Copy iframe.html">
+      <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+      <svg class="copied-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+      <span class="sr-only" data-copy-label>Copy</span>
+    </button>
+  </figcaption>
+  <pre><code id="docs-iframe" data-origin-example data-language="html" data-code-title="iframe.html"><span class="line"><span style="color:#ABB2BF">&#x3C;</span><span style="color:#E06C75">iframe</span></span>
+<span class="line"><span style="color:#D19A66">  src</span><span style="color:#ABB2BF">=</span><span style="color:#98C379">"https://kowaii.bond/s-1/101921/1/sub?autostart=0"</span></span>
+<span class="line"><span style="color:#D19A66">  title</span><span style="color:#ABB2BF">=</span><span style="color:#98C379">"Kowaii player"</span></span>
+<span class="line"><span style="color:#D19A66">  style</span><span style="color:#ABB2BF">=</span><span style="color:#98C379">"width:100%;aspect-ratio:16/9;height:auto;border:0"</span></span>
+<span class="line"><span style="color:#D19A66">  allow</span><span style="color:#ABB2BF">=</span><span style="color:#98C379">"autoplay; fullscreen; picture-in-picture; encrypted-media"</span></span>
+<span class="line"><span style="color:#D19A66">  allowfullscreen</span></span>
+<span class="line"><span style="color:#ABB2BF">>&#x3C;/</span><span style="color:#E06C75">iframe</span><span style="color:#ABB2BF">></span></span></code></pre>
+</figure>
+
+          </div>
+        </section>
+        <section class="doc-section" id="docs-options" aria-labelledby="docs-options-heading">
+          <h2 class="doc-section-title" id="docs-options-heading">Options</h2>
+          <div class="docs-panel">
+          <div class="docs-panel-heading"><div><p>Add these to the end of the URL. Use sub or dub in the path to choose the audio version.</p></div></div>
+          <div class="table-scroll"><table><thead><tr><th>Option</th><th>Value</th><th>Behavior</th></tr></thead><tbody><tr><td><code>autostart</code></td><td><code>1</code> or <code>0</code></td><td>Use 1 to request autoplay or 0 to keep playback paused. Browser autoplay restrictions still apply.</td></tr><tr><td><code>ts</code></td><td>Seconds, up to 604800</td><td>Starts at a playback position, such as <code>ts=90.5</code>.</td></tr></tbody></table></div>
+          <figure class="code-block">
+  <figcaption class="code-block__header">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Embed URL</span>
+    <button type="button" class="code-copy" data-copy-target="#code-example-1" aria-label="Copy Embed URL">
+      <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+      <svg class="copied-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+      <span class="sr-only" data-copy-label>Copy</span>
+    </button>
+  </figcaption>
+  <pre><code id="code-example-1" data-origin-example data-language="text" data-code-title="Embed URL"><span class="line"><span>https://kowaii.bond/s-2/37999/1/dub?autostart=1&#x26;ts=90.5</span></span></code></pre>
+</figure>
+<p class="docs-help">Episode numbers start at 1. AniList and MyAnimeList IDs use different endpoints; changing the source does not change an ID’s meaning.</p>
+          </div>
+        </section>
+        <section class="doc-section" id="docs-events" aria-labelledby="docs-events-heading">
+          <h2 class="doc-section-title" id="docs-events-heading">Events &amp; progress</h2>
+          <div class="docs-panel">
+          <div class="docs-panel-heading"><div><p>The small JavaScript SDK handles the iframe connection and checks message origins for you.</p></div></div>
+          <p class="docs-help">Give your iframe <code>id="anime-player"</code> and add a progress element to your page:</p><figure class="code-block">
+  <figcaption class="code-block__header">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>progress.html</span>
+    <button type="button" class="code-copy" data-copy-target="#code-example-2" aria-label="Copy progress.html">
+      <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+      <svg class="copied-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+      <span class="sr-only" data-copy-label>Copy</span>
+    </button>
+  </figcaption>
+  <pre><code id="code-example-2" data-language="html" data-code-title="progress.html"><span class="line"><span style="color:#ABB2BF">&#x3C;</span><span style="color:#E06C75">progress</span><span style="color:#D19A66"> id</span><span style="color:#ABB2BF">=</span><span style="color:#98C379">"episode-progress"</span><span style="color:#D19A66"> max</span><span style="color:#ABB2BF">=</span><span style="color:#98C379">"100"</span><span style="color:#D19A66"> value</span><span style="color:#ABB2BF">=</span><span style="color:#98C379">"0"</span></span>
+<span class="line"><span style="color:#D19A66">  aria-label</span><span style="color:#ABB2BF">=</span><span style="color:#98C379">"Episode progress"</span><span style="color:#ABB2BF">>&#x3C;/</span><span style="color:#E06C75">progress</span><span style="color:#ABB2BF">></span></span></code></pre>
+</figure>
+
+          <p class="docs-help">Then listen for progress. Register your listeners before connecting so you don’t miss early events.</p>
+          <figure class="code-block">
+  <figcaption class="code-block__header">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>progress.js</span>
+    <button type="button" class="code-copy" data-copy-target="#docs-progress" aria-label="Copy progress.js">
+      <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+      <svg class="copied-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+      <span class="sr-only" data-copy-label>Copy</span>
+    </button>
+  </figcaption>
+  <pre><code id="docs-progress" data-origin-example data-language="javascript" data-code-title="progress.js"><span class="line"><span style="color:#C678DD">import</span><span style="color:#ABB2BF"> { </span><span style="color:#E06C75">createPlayerClient</span><span style="color:#ABB2BF"> } </span><span style="color:#C678DD">from</span><span style="color:#98C379"> 'https://kowaii.bond/embed-api.js'</span><span style="color:#ABB2BF">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C678DD">const</span><span style="color:#E5C07B"> frame</span><span style="color:#56B6C2"> =</span><span style="color:#E5C07B"> document</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">querySelector</span><span style="color:#ABB2BF">(</span><span style="color:#98C379">'#anime-player'</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#C678DD">const</span><span style="color:#E5C07B"> progress</span><span style="color:#56B6C2"> =</span><span style="color:#E5C07B"> document</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">querySelector</span><span style="color:#ABB2BF">(</span><span style="color:#98C379">'#episode-progress'</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#C678DD">const</span><span style="color:#E5C07B"> client</span><span style="color:#56B6C2"> =</span><span style="color:#61AFEF"> createPlayerClient</span><span style="color:#ABB2BF">(</span><span style="color:#E06C75">frame</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E5C07B">client</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">on</span><span style="color:#ABB2BF">(</span><span style="color:#98C379">'timeupdate'</span><span style="color:#ABB2BF">, ({ </span><span style="color:#E06C75;font-style:italic">currentTime</span><span style="color:#ABB2BF">, </span><span style="color:#E06C75;font-style:italic">duration</span><span style="color:#ABB2BF"> }) </span><span style="color:#C678DD">=></span><span style="color:#ABB2BF"> {</span></span>
+<span class="line"><span style="color:#C678DD">  if</span><span style="color:#ABB2BF"> (</span><span style="color:#C678DD">typeof</span><span style="color:#E06C75"> currentTime</span><span style="color:#56B6C2"> !==</span><span style="color:#98C379"> 'number'</span><span style="color:#56B6C2"> ||</span></span>
+<span class="line"><span style="color:#C678DD">      typeof</span><span style="color:#E06C75"> duration</span><span style="color:#56B6C2"> !==</span><span style="color:#98C379"> 'number'</span><span style="color:#56B6C2"> ||</span><span style="color:#E06C75"> duration</span><span style="color:#56B6C2"> &#x3C;=</span><span style="color:#D19A66"> 0</span><span style="color:#ABB2BF">) </span><span style="color:#C678DD">return</span><span style="color:#ABB2BF">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E5C07B">  progress</span><span style="color:#ABB2BF">.</span><span style="color:#E06C75">value</span><span style="color:#56B6C2"> =</span><span style="color:#E5C07B"> Math</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">min</span><span style="color:#ABB2BF">(</span><span style="color:#D19A66">100</span><span style="color:#ABB2BF">, </span><span style="color:#E5C07B">Math</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">max</span><span style="color:#ABB2BF">(</span><span style="color:#D19A66">0</span><span style="color:#ABB2BF">, </span><span style="color:#E06C75">currentTime</span><span style="color:#56B6C2"> /</span><span style="color:#E06C75"> duration</span><span style="color:#56B6C2"> *</span><span style="color:#D19A66"> 100</span><span style="color:#ABB2BF">));</span></span>
+<span class="line"><span style="color:#ABB2BF">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E5C07B">client</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">on</span><span style="color:#ABB2BF">(</span><span style="color:#98C379">'ended'</span><span style="color:#ABB2BF">, () </span><span style="color:#C678DD">=></span><span style="color:#ABB2BF"> { </span><span style="color:#E5C07B">progress</span><span style="color:#ABB2BF">.</span><span style="color:#E06C75">value</span><span style="color:#56B6C2"> =</span><span style="color:#D19A66"> 100</span><span style="color:#ABB2BF">; });</span></span>
+<span class="line"><span style="color:#E5C07B">client</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">on</span><span style="color:#ABB2BF">(</span><span style="color:#98C379">'error'</span><span style="color:#ABB2BF">, (</span><span style="color:#E06C75;font-style:italic">error</span><span style="color:#ABB2BF">) </span><span style="color:#C678DD">=></span><span style="color:#ABB2BF"> { </span><span style="color:#E5C07B">console</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">error</span><span style="color:#ABB2BF">(</span><span style="color:#E5C07B">error</span><span style="color:#ABB2BF">.</span><span style="color:#E06C75">message</span><span style="color:#ABB2BF">); });</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C678DD">await</span><span style="color:#E5C07B"> client</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">connect</span><span style="color:#ABB2BF">();</span></span></code></pre>
+</figure>
+
+          <details class="events-reference"><summary>Available events</summary><div class="table-scroll"><table><thead><tr><th>Event</th><th>What it means</th></tr></thead><tbody><tr><td><code>ready</code></td><td>The player API is attached. The video may still be loading.</td></tr><tr><td><code>loadedmetadata</code></td><td>Duration and video metadata are available. You can now seek.</td></tr><tr><td><code>play</code> / <code>pause</code></td><td>Playback starts or pauses. For actual playback after buffering, listen for <code>playing</code>.</td></tr><tr><td><code>timeupdate</code></td><td>Includes <code>currentTime</code>, <code>duration</code>, <code>paused</code> and buffered ranges. Emitted at most four times per second.</td></tr><tr><td><code>ended</code></td><td>The episode reaches its end.</td></tr><tr><td><code>error</code></td><td>Startup or playback failed. Includes a <code>code</code> and a readable <code>message</code>.</td></tr></tbody></table></div></details>
+          <details class="events-reference"><summary>Seeking and cleanup</summary>
+          <p class="docs-help">Want to resume at a saved position? Use <code>ts</code> in the iframe URL, or wait for metadata before seeking:</p>
+          <figure class="code-block">
+  <figcaption class="code-block__header">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>resume.js</span>
+    <button type="button" class="code-copy" data-copy-target="#code-example-3" aria-label="Copy resume.js">
+      <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+      <svg class="copied-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+      <span class="sr-only" data-copy-label>Copy</span>
+    </button>
+  </figcaption>
+  <pre><code id="code-example-3" data-language="javascript" data-code-title="resume.js"><span class="line"><span style="color:#E5C07B">client</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">on</span><span style="color:#ABB2BF">(</span><span style="color:#98C379">'loadedmetadata'</span><span style="color:#ABB2BF">, () </span><span style="color:#C678DD">=></span><span style="color:#ABB2BF"> {</span></span>
+<span class="line"><span style="color:#E5C07B">  client</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">command</span><span style="color:#ABB2BF">(</span><span style="color:#98C379">'seek'</span><span style="color:#ABB2BF">, { </span><span style="color:#E06C75">time</span><span style="color:#ABB2BF">: </span><span style="color:#D19A66">90</span><span style="color:#ABB2BF"> }).</span><span style="color:#61AFEF">catch</span><span style="color:#ABB2BF">(</span><span style="color:#E5C07B">console</span><span style="color:#ABB2BF">.</span><span style="color:#E06C75">error</span><span style="color:#ABB2BF">);</span></span>
+<span class="line"><span style="color:#ABB2BF">});</span></span></code></pre>
+</figure>
+
+          <p class="docs-help">When your app removes this player, release the client too:</p><figure class="code-block">
+  <figcaption class="code-block__header">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>cleanup.js</span>
+    <button type="button" class="code-copy" data-copy-target="#code-example-4" aria-label="Copy cleanup.js">
+      <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+      <svg class="copied-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+      <span class="sr-only" data-copy-label>Copy</span>
+    </button>
+  </figcaption>
+  <pre><code id="code-example-4" data-language="javascript" data-code-title="cleanup.js"><span class="line"><span style="color:#C678DD">function</span><span style="color:#61AFEF"> removePlayer</span><span style="color:#ABB2BF">() {</span></span>
+<span class="line"><span style="color:#E5C07B">  client</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">destroy</span><span style="color:#ABB2BF">();</span></span>
+<span class="line"><span style="color:#E5C07B">  frame</span><span style="color:#ABB2BF">.</span><span style="color:#61AFEF">remove</span><span style="color:#ABB2BF">();</span></span>
+<span class="line"><span style="color:#ABB2BF">}</span></span></code></pre>
+</figure>
+
+          </details>
+          <p class="docs-help">Progress describes the current playback position. It is not proof that someone watched every second. Looking for the current state instead? Use <code>await client.command('getState')</code>.</p>
+          </div>
+        </section>
+      </section>
+      <section id="generator" aria-labelledby="generator-title">
+        <header class="page-heading"><div><h2 id="generator-title">Embed generator</h2><p>Enter an ID and episode to preview the player.</p></div></header>
+        <div class="generator-layout">
+          <div class="generator-card">
+            <form class="generator-controls" id="embed-form" aria-label="Embed options">
+              <div class="id-type-field"><label class="label" for="id-provider">ID type</label><select class="field-select" id="id-provider" name="provider"><option value="1">AniList</option><option value="2">MyAnimeList</option></select></div>
+              <div class="anime-id-field"><label class="label" for="anime-id" id="id-label">Anime ID</label><input class="field-input" id="anime-id" name="id" type="text" inputmode="numeric" pattern="[1-9][0-9]*" value="101921" placeholder="101921" required/></div>
+              <div class="episode-field"><label class="label" for="episode">Episode</label><input class="field-input" id="episode" name="episode" type="number" min="1" step="1" value="1" required/></div>
+              <fieldset><legend>Language</legend><div class="segmented"><label><input type="radio" name="language" value="sub" checked/><span>Sub</span></label><label><input type="radio" name="language" value="dub"/><span>Dub</span></label></div></fieldset>
+              <div class="toolbar-autoplay"><label class="label" for="autoplay">Autoplay</label><div><input class="toggle-switch" id="autoplay" name="autoplay" type="checkbox" role="switch"/></div></div>
+              <div class="generator-actions"><span id="preview-status" role="status">Loads when visible</span><button class="button copy-button" data-copy-target="#embed-code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span data-copy-label>Copy iframe</span></button></div>
+              <p class="form-error" id="config-error" role="status" hidden></p>
+            </form>
+          </div>
+          <div class="player-preview" id="player-preview" aria-label="Player preview"></div>
+          <p class="copy-status sr-only" id="copy-status" role="status"></p>
+          <pre id="copy-fallback" aria-label="Iframe code" hidden tabindex="0"><code id="embed-code"></code></pre>
+        </div>
+      </section>
+      </main>
+    </div>
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6bfd192cec1fe8e',t:'MTc5NzYxNDIyMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6bfd192cec1fe8e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"53e40a7abfa2420283b902e0a1ebbee8","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

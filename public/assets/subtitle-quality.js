@@ -1,0 +1,1 @@
+var e={Minimal:{prescaleFactor:1,maxRenderHeight:480},Low:{prescaleFactor:1,maxRenderHeight:480},Medium:{prescaleFactor:1,maxRenderHeight:720},High:{prescaleFactor:1,maxRenderHeight:1080}};export{e as t};

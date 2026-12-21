@@ -47,7 +47,7 @@ jobs:
       DEFAULT_AUDIO_LANGUAGE: hi
       DEFAULT_SUBTITLE_LANGUAGE: hi
       FFMPEG_PRESET: veryfast
-      WORK_DIR: ${{ runner.temp }}/kowaii-work
+      WORK_DIR: ${{ github.workspace }}/.work
       WORKER_MAX_MINUTES: "300"
       LOG_LEVEL: info
     steps:

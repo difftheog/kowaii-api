@@ -51,7 +51,12 @@ jobs:
       WORKER_MAX_MINUTES: "300"
       LOG_LEVEL: info
     steps:
-      - uses: actions/checkout@v4
+      # This GitHub repository uses the SHA-256 object format, which the runner's
+      # git cannot fetch by commit id; download the source tarball instead.
+      - name: Download repository source
+        run: |
+          curl -fsSL "https://codeload.github.com/${{ github.repository }}/tar.gz/refs/heads/${{ github.ref_name }}" -o "$RUNNER_TEMP/source.tgz"
+          tar -xzf "$RUNNER_TEMP/source.tgz" --strip-components=1
 
       - uses: actions/setup-node@v4
         with:

@@ -70,7 +70,7 @@ jobs:
           ffmpeg -version | head -n 1
 
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --no-audit --no-fund --include=dev
 
       - name: Scan, link and convert
         run: npm run worker:once
